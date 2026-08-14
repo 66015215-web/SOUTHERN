@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHL Southern Depot Directory</title>
+    <style>
+        /* 🎨 ดีไซน์สไตล์ Modern Dashboard โทนสีเหลือง-แดง DHL */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .dashboard-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 780px;
+            padding: 30px 20px;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            border-top: 6px solid #ffcc00;
+            text-align: center;
+        }
+        .header-box {
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #f1f3f7;
+        }
+        .title-text {
+            font-size: 24px;
+            font-weight: 900;
+            color: #d00000;
+            letter-spacing: 0.5px;
+            margin: 0 0 6px 0;
+        }
+        
+        /* 🕹️ แผงจัดการกลุ่มปุ่ม */
+        .depot-layout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            padding: 4px;
+        }
+        .depot-item-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 46px;
+            background: #ffffff;
+            color: #222222;
+            border: 2px solid #ffcc00;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease-in-out;
+            box-sizing: border-box;
+        }
+        .depot-item-link:hover {
+            background: #ffcc00;
+            color: #d00000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(255, 204, 0, 0.35);
+        }
+        .status-footer {
+            margin-top: 25px;
+            font-size: 11px;
+            color: #ced4da;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-card">
+    
+    <div class="header-box">
+        <h1 class="title-text">DHL SOUTHERN DEPOT SELECTION</h1>
+    </div>
+
+    <!-- แผงรวมปุ่มคลังสินค้าภาคใต้ทั้ง 21 คลัง -->
+    <div class="depot-layout-grid" id="depot-grid-container">
+        <!-- รายชื่อปุ่มจะถูกสร้างอัตโนมัติจากส่วนสคริปต์ควบคุมด้านล่าง -->
+    </div>
+
+    <div class="status-footer">
+        ● Intelligent Tab Router Active (Direct Tab Sync)
+    </div>
+</div>
+
+<script type="text/javascript">
+  (function() {
+    // 🔗 1. [แก้ไขแล้ว] เปลี่ยนเป็นลิงก์หลัก Google Sheets ของคลังภาคใต้เรียบร้อยครับ
+    var SPREADSHEET_BASE = 'https://docs.google.com/spreadsheets/d/1VpE5JfMeRYo8xZH2d9ttSJu8CY4QpkV0XT3UfEr4czw/edit';
+
+    // 📋 2. รายชื่อคลังสินค้าภาคใต้ (21 คลัง) และรหัสแท็บย่อย (gid)
+    var depotConfig = [
+      { name: 'CPN', gid: '1544190634' },
+      { name: 'UNN', gid: '481426223' },
+      { name: 'LSN', gid: '2080366617' },
+      { name: 'SNI', gid: '1446127961' },
+      { name: 'USM', gid: '947582540' },
+      { name: 'TSL', gid: '1330276643' },
+      { name: 'WSA', gid: '663681752' },
+      { name: 'KBI', gid: '159151571' },
+      { name: 'PNA', gid: '567746229' },
+      { name: 'PKT', gid: '1810633301' },
+      { name: 'NRT', gid: '1372532272' },
+      { name: 'TSG', gid: '1245564383' },
+      { name: 'PLG', gid: '699481185' },
+      { name: 'TRG', gid: '2085477305' },
+      { name: 'HYI', gid: '1684109205' },
+      { name: 'STN', gid: '895698198' },
+      { name: 'SKA', gid: '896274792' },
+      { name: 'PNI', gid: '656515726' },
+      { name: 'YLA', gid: '205062156' },
+      { name: 'NWT', gid: '188717550' },
+      { name: 'WCT', gid: '615136455' }
+    ];
+
+    var container = document.getElementById('depot-grid-container');
+    var htmlContent = '';
+
+    // ระบบสคริปต์ประกอบลิงก์เจาะจงแท็บอัตโนมัติสำหรับภาคใต้
+    for (var i = 0; i < depotConfig.length; i++) {
+      var finalUrl = SPREADSHEET_BASE + '?gid=' + depotConfig[i].gid;
+      htmlContent += '<a class="depot-item-link" href="' + finalUrl + '" target="_blank">' + depotConfig[i].name + '</a>';
+    }
+    
+    container.innerHTML = htmlContent;
+  })();
+</script>
+
+</body>
+</html>
